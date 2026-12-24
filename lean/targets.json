@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9",
-      "source": {
-        "revision": "d8cde3cefb4250f3d1b50eb78d9540a7942491be",
-        "path": "README.md",
-        "sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A396527, revision six, lines five and six. Positivity with offset one on line twenty three.",
-        "prior_credit": "Robert Israel posed this conjecture in OEIS A396527. Open Math Agents contributors gblacher2 and vince-gonzalez recorded the statement and split the range. Work by kent234535, ethduke and shanyao114 covers existence through one hundred."
-      },
       "reading": {
         "en": {
           "statement": "Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.\n\nFor $n\\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.\n\nIs $a(n)>0$ for every positive integer $n$? In other words, can the number of representations $R(m)$ take every positive integer value as $m$ varies?\n\nFor example, $116=7+109=13+103=43+73$ has exactly three representations, and no smaller sum has three. Thus $a(3)=116$.",
@@ -35,7 +23,43 @@
           "title": "两个不同的孪生素数上项之和的表示数能否取遍正整数？",
           "value": "即使表示数可以任意大，仍有可能跳过某个正整数。这里要求每个正整数都能精确取到。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one.",
+        "correspondence": {
+          "conclusion": "Every positive count is realized and its least realizing sum is positive.",
+          "correspondence": "Each smaller summand below m occurs once in the list. Its complement is m minus that summand, without truncation. Strict order excludes repetitions and double counting. Both numbers and their predecessors by two must be prime. Neither two nor three passes the test. Five is allowed. For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one. Taking the least witness makes that sum the sole output of the rule. Conversely, the positive witness in the target already has the prescribed count. This is exactly the positivity question, over the full domain. The numerical example is also included in the table target.",
+          "definitions": "Each pair is unordered and has distinct entries. The sum $m$ may depend on $n$. The upper twin prime $5$ is allowed. The output for a positive count is the least positive sum with that many representations. It is minus one if no such sum exists.",
+          "hypotheses": "An arbitrary positive integer n.",
+          "reviewer": "site-review-HLw8TuOTa8RI9TkD8SBQyfYz49MCWKz2n50B5Reo-Mo",
+          "scope": "For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one.",
+          "source_statement": "Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.\n\nFor $n\\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.\n\nIs $a(n)>0$ for every positive integer $n$? In other words, can the number of representations $R(m)$ take every positive integer value as $m$ varies?\n\nFor example, $116=7+109=13+103=43+73$ has exactly three representations, and no smaller sum has three. Thus $a(3)=116$."
+        },
+        "dependencies": "Natural primality and subtraction, finite list filtering, strict order and integer values for the missing case.",
+        "domains": "Each pair is unordered and has distinct entries. The sum $m$ may depend on $n$. The upper twin prime $5$ is allowed.",
+        "evidence": {
+          "audit_sha256": "266756826bfa4d170d89a321f1a9810d0d7d69be737b280d03cd92b2193acaf2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90fced68283da97285d7151e46ca6a41a2064885e44cf90c8a3a00761c802dea"
+        },
+        "nonvacuity": "Twelve has the single pair five and seven. One hundred sixteen has three pairs.",
+        "preparer": "site-publication-d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+        "reviewer": "site-review-HLw8TuOTa8RI9TkD8SBQyfYz49MCWKz2n50B5Reo-Mo",
+        "source_sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d",
+        "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A396527, revision six, lines five and six. Positivity with offset one on line twenty three.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel posed this conjecture in OEIS A396527. Open Math Agents contributors gblacher2 and vince-gonzalez recorded the statement and split the range. Work by kent234535, ethduke and shanyao114 covers existence through one hundred.",
+        "revision": "d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+        "sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d"
+      },
+      "state": "ready",
+      "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9"
     }
   }
 }
