@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-030355-5EFE-IsraelUpperTwinExactCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9",
+      "source": {
+        "revision": "d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+        "path": "README.md",
+        "sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A396527, revision six, lines five and six. Positivity with offset one on line twenty three.",
+        "prior_credit": "Robert Israel posed this conjecture in OEIS A396527. Open Math Agents contributors gblacher2 and vince-gonzalez recorded the statement and split the range. Work by kent234535, ethduke and shanyao114 covers existence through one hundred."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.\n\nFor $n\\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.\n\nIs $a(n)>0$ for every positive integer $n$? In other words, can the number of representations $R(m)$ take every positive integer value as $m$ varies?\n\nFor example, $116=7+109=13+103=43+73$ has exactly three representations, and no smaller sum has three. Thus $a(3)=116$.",
+          "title": "Can sums of two distinct upper twin primes have every positive representation count?",
+          "value": "Even arbitrarily many representations would leave open the possibility that a particular positive count is skipped."
+        },
+        "zh": {
+          "statement": "若 $p$ 和 $p-2$ 都是素数，就把 $p$ 称为一对孪生素数的上项。对正整数 $m$，设 $R(m)$ 为满足 $p<q$ 和 $p+q=m$ 的数对 $(p,q)$ 的个数，其中 $p$ 和 $q$ 都是这样的上项。\n\n对正整数 $n$，把满足 $R(m)=n$ 的最小正整数 $m$ 记作 $a(n)$。若没有这样的 $m$，规定 $a(n)=-1$。\n\n是否对每个正整数 $n$ 都有 $a(n)>0$？换句话说，随着 $m$ 变化，表示数 $R(m)$ 能否取遍正整数？\n\n例如，$116=7+109=13+103=43+73$ 恰有三种表示，且没有更小的和恰有三种表示。因此 $a(3)=116$。",
+          "title": "两个不同的孪生素数上项之和的表示数能否取遍正整数？",
+          "value": "即使表示数可以任意大，仍有可能跳过某个正整数。这里要求每个正整数都能精确取到。"
+        }
+      }
+    }
+  }
 }
