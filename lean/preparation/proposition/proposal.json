@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two distinct",
+      "id": "smaller",
+      "lean_fragment": "(List.range m).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of two",
+      "id": "sum",
+      "lean_fragment": "let q := m - p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct",
+      "id": "distinct",
+      "lean_fragment": "p < q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "upper twin primes",
+      "id": "twins",
+      "lean_fragment": "p.Prime ∧ (p - 2).Prime ∧ q.Prime ∧ (q - 2).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly n ways",
+      "id": "count",
+      "lean_fragment": "israelWays m = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n",
+      "id": "all",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) > 0",
+      "id": "exists",
+      "lean_fragment": "∃ m : ℕ, 1 ≤ m ∧ israelWays m = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least number",
+      "id": "positive",
+      "lean_fragment": "1 ≤ m ∧ z = (m : ℤ) ∧ israelWays m = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least number",
+      "id": "minimum",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k < m → israelWays k ≠ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-1 if there is no such number",
+      "id": "missing",
+      "lean_fragment": "z = -1 ∧ ∀ m : ℕ, 1 ≤ m → israelWays m ≠ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) > 0",
+      "id": "output",
+      "lean_fragment": "∀ z : ℤ, israelLeast n z ↔ z = (m : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+  "reading": {
+    "en": {
+      "contribution": "Even arbitrarily many representations would leave open the possibility that a particular positive count is skipped.",
+      "credit": "Robert Israel posed this conjecture in OEIS A396527. Open Math Agents contributors gblacher2 and vince-gonzalez recorded the statement and split the range. Work by kent234535, ethduke and shanyao114 covers existence through one hundred.",
+      "motivation": "A sum can have many representations. Which exact counts occur as the sum varies?",
+      "statement": "Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.\n\nFor $n\\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.\n\nIs $a(n)>0$ for every positive integer $n$? In other words, can the number of representations $R(m)$ take every positive integer value as $m$ varies?\n\nFor example, $116=7+109=13+103=43+73$ has exactly three representations, and no smaller sum has three. Thus $a(3)=116$.",
+      "title": "Can sums of two distinct upper twin primes have every positive representation count?"
+    },
+    "zh": {
+      "contribution": "即使表示数可以任意大，仍有可能跳过某个正整数。这里要求每个正整数都能精确取到。",
+      "credit": "Robert Israel 在 OEIS A396527 提出猜想。Open Math Agents 的 gblacher2 登记了命题，vince-gonzalez 划分了范围。kent234535、ethduke 和 shanyao114 的工作覆盖了前一百个计数的存在性。",
+      "motivation": "和的大小改变时，表示方法的数目能取到哪些值？",
+      "statement": "若 $p$ 和 $p-2$ 都是素数，就把 $p$ 称为一对孪生素数的上项。对正整数 $m$，设 $R(m)$ 为满足 $p<q$ 和 $p+q=m$ 的数对 $(p,q)$ 的个数，其中 $p$ 和 $q$ 都是这样的上项。\n\n对正整数 $n$，把满足 $R(m)=n$ 的最小正整数 $m$ 记作 $a(n)$。若没有这样的 $m$，规定 $a(n)=-1$。\n\n是否对每个正整数 $n$ 都有 $a(n)>0$？换句话说，随着 $m$ 变化，表示数 $R(m)$ 能否取遍正整数？\n\n例如，$116=7+109=13+103=43+73$ 恰有三种表示，且没有更小的和恰有三种表示。因此 $a(3)=116$。",
+      "title": "两个不同的孪生素数上项之和的表示数能否取遍正整数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-030355-5EFE-IsraelUpperTwinExactCounts",
+  "review_scope": {
+    "boundary_cases": "For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one.",
+    "correspondence": {
+      "conclusion": "Every positive count is realized and its least realizing sum is positive.",
+      "correspondence": "Each smaller summand below m occurs once in the list. Its complement is m minus that summand, without truncation. Strict order excludes repetitions and double counting. Both numbers and their predecessors by two must be prime. Neither two nor three passes the test. Five is allowed. For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one. Taking the least witness makes that sum the sole output of the rule. Conversely, the positive witness in the target already has the prescribed count. This is exactly the positivity question, over the full domain. The numerical example is also included in the table target.",
+      "definitions": "Each pair is unordered and has distinct entries. The sum $m$ may depend on $n$. The upper twin prime $5$ is allowed. The output for a positive count is the least positive sum with that many representations. It is minus one if no such sum exists.",
+      "hypotheses": "An arbitrary positive integer n.",
+      "reviewer": "site-review-HLw8TuOTa8RI9TkD8SBQyfYz49MCWKz2n50B5Reo-Mo",
+      "scope": "For a positive count, a witness gives a least positive witness by well ordering. If none exists the prescribed value is minus one.",
+      "source_statement": "Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.\n\nFor $n\\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.\n\nIs $a(n)>0$ for every positive integer $n$? In other words, can the number of representations $R(m)$ take every positive integer value as $m$ varies?\n\nFor example, $116=7+109=13+103=43+73$ has exactly three representations, and no smaller sum has three. Thus $a(3)=116$."
+    },
+    "dependencies": "Natural primality and subtraction, finite list filtering, strict order and integer values for the missing case.",
+    "domains": "Each pair is unordered and has distinct entries. The sum $m$ may depend on $n$. The upper twin prime $5$ is allowed.",
+    "nonvacuity": "Twelve has the single pair five and seven. One hundred sixteen has three pairs.",
+    "preparer": "site-publication-d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+    "reviewer": "site-review-HLw8TuOTa8RI9TkD8SBQyfYz49MCWKz2n50B5Reo-Mo",
+    "source_sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d",
+    "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel, OEIS A396527, revision six, lines five and six. Positivity with offset one on line twenty three.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel posed this conjecture in OEIS A396527. Open Math Agents contributors gblacher2 and vince-gonzalez recorded the statement and split the range. Work by kent234535, ethduke and shanyao114 covers existence through one hundred.",
+    "revision": "d8cde3cefb4250f3d1b50eb78d9540a7942491be",
+    "sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d"
+  },
+  "source_digest": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d",
+  "sources": {
+    "README.md": {
+      "sha256": "bffc0cb6f4745ea8f771c1affa74b3d2a92d4966c40316f47288ca021fd8425d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef israelTwinStarts (m : ℕ) : List ℕ :=\n  (List.range m).filter fun p =>\n    let q := m - p\n    decide (p < q ∧ p.Prime ∧ (p - 2).Prime ∧ q.Prime ∧ (q - 2).Prime)\n\ndef israelWays (m : ℕ) : ℕ := (israelTwinStarts m).length\n\ndef israelLeast (n : ℕ) (z : ℤ) : Prop :=\n  (∃ m : ℕ, 1 ≤ m ∧ z = (m : ℤ) ∧ israelWays m = n ∧\n    ∀ k : ℕ, 1 ≤ k → k < m → israelWays k ≠ n) ∨\n  (z = -1 ∧ ∀ m : ℕ, 1 ≤ m → israelWays m ≠ n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ israelWays m = n ∧\n    ∀ z : ℤ, israelLeast n z ↔ z = (m : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "cff72a8cdd1bcfabc37b46efa989494603b4a3f7cfd0d99689d8600269d441b9"
+  },
+  "target_id": "proposition"
+}
